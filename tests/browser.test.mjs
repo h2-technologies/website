@@ -211,6 +211,7 @@ describe('real-browser production smoke', () => {
 				Services: '/services',
 				'Ohio IT': '/locations/it-services-ohio',
 				Resources: '/resources',
+				Blog: 'https://blog.h2technologiesllc.com',
 				About: '/about',
 				'Talk to an Engineer': '/contact'
 			};
@@ -221,6 +222,14 @@ describe('real-browser production smoke', () => {
 				);
 				assert.equal(await nav.getByRole('link', { name, exact: true }).getAttribute('href'), href);
 			}
+
+			assert.equal(
+				await page
+					.getByRole('contentinfo')
+					.getByRole('link', { name: 'Blog', exact: true })
+					.getAttribute('href'),
+				'https://blog.h2technologiesllc.com'
+			);
 
 			await page.getByRole('link', { name: 'Explore Services', exact: true }).first().click();
 			await page.waitForURL('**/services');

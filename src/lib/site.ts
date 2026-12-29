@@ -36,6 +36,8 @@ export const site = {
 	 * Derived rather than typed out twice so the two cannot drift to different mailboxes.
 	 */
 	bookingEmbedSrc: `${bookingHref}?ismsaljsauthenabled`,
+	/** The blog runs on its own subdomain, so it is linked by full URL and is not a route here. */
+	blogUrl: 'https://blog.h2technologiesllc.com',
 	securityEmail: 'noc@h2technologiesllc.com',
 	/** Sales mailbox used by the promotional banner's primary call to action. */
 	salesEmail: 'sales@h2technologiesllc.com',
