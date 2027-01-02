@@ -262,7 +262,7 @@ export const services: Service[] = [
 	{
 		slug: 'fortinet-firewall-consulting',
 		title: 'Fortinet Firewall Consulting',
-		seoTitle: 'Fortinet Firewall Consulting | H2 Technologies LLC',
+		seoTitle: 'Fortinet & FortiGate Firewall Consulting | H2 Technologies',
 		meta: 'Fortinet firewall consulting for FortiGate planning, configuration review, VPN, segmentation, security policy, and practical business protection.',
 		h1: 'Fortinet Firewall Consulting and Security Stack Support',
 		intro:

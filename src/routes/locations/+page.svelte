@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import CTA from '$lib/components/CTA.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { locations, placePages, serviceAreaPages } from '$lib/locations';
@@ -60,6 +61,12 @@
 
 <section class="bg-slate-950 px-6 py-20 text-white sm:px-8 lg:px-12">
 	<div class="mx-auto max-w-7xl">
+		<Breadcrumbs
+			items={[
+				{ name: 'Home', href: '/' },
+				{ name: 'Service areas', href: path }
+			]}
+		/>
 		<p class="text-sm font-semibold uppercase tracking-[0.22em] text-orange-300">
 			Ohio technology partner
 		</p>

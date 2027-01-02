@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import '../app.css';
 	import ContactDetails from '$lib/components/ContactDetails.svelte';
@@ -9,6 +10,28 @@
 
 	let { children, data }: LayoutProps = $props();
 
+	const primaryLinks = [
+		{ name: 'Services', href: '/services' },
+		{ name: 'Service Areas', href: '/locations' },
+		{ name: 'Resources', href: '/resources' },
+		{ name: 'Blog', href: site.blogUrl },
+		{ name: 'About', href: '/about' }
+	];
+	const legalLinks = [
+		{ name: 'Privacy Policy', href: '/privacy' },
+		{ name: 'Privacy Choices', href: '/privacy#analytics-choices' },
+		{ name: 'Terms of Use', href: '/terms' },
+		{ name: 'Accessibility', href: '/accessibility' },
+		{ name: 'Site Map', href: '/sitemap' }
+	];
+	// `page` is the link's own page; `true` marks the section a deeper page sits in.
+	const currentState = (href: string) =>
+		page.url.pathname === href
+			? 'page'
+			: page.url.pathname.startsWith(`${href}/`)
+				? 'true'
+				: undefined;
+
 	// WebMCP tools are offered from the layout so every page carries them, and on mount
 	// rather than during render because `navigator.modelContext` only exists in a browser.
 	// A user agent without WebMCP gets nothing and notices nothing.
@@ -16,7 +39,7 @@
 </script>
 
 <svelte:head>
-	<script defer src="/analytics.js"></script>
+	<script defer src="/analytics.js?v=2"></script>
 </svelte:head>
 
 <div class="min-h-screen bg-white text-slate-900">
@@ -48,19 +71,13 @@
 			<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-700">
 				<!-- `min-h-11` keeps every primary nav link at a 44px touch height, matching the
 				     adjacent call to action; the text itself is only 20px tall. -->
-				<a class="inline-flex min-h-11 items-center px-2 hover:text-orange-700" href="/services"
-					>Services</a
-				>
-				<a
-					class="inline-flex min-h-11 items-center px-2 hover:text-orange-700"
-					href="/locations/it-services-ohio">Ohio IT</a
-				>
-				<a class="inline-flex min-h-11 items-center px-2 hover:text-orange-700" href="/resources"
-					>Resources</a
-				>
-				<a class="inline-flex min-h-11 items-center px-2 hover:text-orange-700" href="/about"
-					>About</a
-				>
+				{#each primaryLinks as link}
+					<a
+						class="inline-flex min-h-11 items-center px-2 hover:text-orange-700 aria-[current]:text-orange-700"
+						href={link.href}
+						aria-current={currentState(link.href)}>{link.name}</a
+					>
+				{/each}
 				<a
 					href="/contact"
 					class="inline-flex min-h-11 items-center justify-center rounded-lg bg-orange-700 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-orange-800"
@@ -147,14 +164,24 @@
 					<a class="inline-flex min-h-8 items-center py-1.5 hover:text-white" href="/resources"
 						>Technical Guides</a
 					>
+					<a class="inline-flex min-h-8 items-center py-1.5 hover:text-white" href={site.blogUrl}
+						>Blog</a
+					>
 					<a class="inline-flex min-h-8 items-center py-1.5 hover:text-white" href="/routing"
 						>AS17290 BGP Routing Policy</a
-					>
-					<a class="inline-flex min-h-8 items-center py-1.5 hover:text-white" href="/sitemap.xml"
-						>Sitemap</a
 					>
 				</div>
 			</div>
 		</div>
+		<nav
+			aria-label="Legal and site information"
+			class="mx-auto mt-10 flex max-w-7xl flex-wrap gap-x-6 gap-y-1 border-t border-white/10 pt-6 text-sm"
+		>
+			{#each legalLinks as link}
+				<a class="inline-flex min-h-8 items-center py-1.5 hover:text-white" href={link.href}
+					>{link.name}</a
+				>
+			{/each}
+		</nav>
 	</footer>
 </div>

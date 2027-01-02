@@ -17,7 +17,7 @@
 		author: { '@id': `${site.url}/#founder` },
 		publisher: { '@id': `${site.url}/#organization` },
 		about: {
-			'@type': 'ComputerLanguage',
+			'@type': 'Thing',
 			name: 'Border Gateway Protocol'
 		},
 		audience: {

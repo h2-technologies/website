@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import CTA from '$lib/components/CTA.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { posts } from '$lib/posts';
@@ -41,7 +42,7 @@
 </script>
 
 <Seo
-	title="Technology Resources for Business Owners | H2 Technologies LLC"
+	title="Technology Guides for Business Owners | H2 Technologies"
 	description="Practical guides on firewalls, Google Workspace, Microsoft 365, BGP, IPv6, remote work, website redesigns, disaster recovery, and managed IT."
 	{path}
 	schema={[blogSchema, breadcrumbSchema]}
@@ -49,6 +50,12 @@
 
 <section class="bg-slate-950 px-6 py-20 text-white sm:px-8 lg:px-12">
 	<div class="mx-auto max-w-7xl">
+		<Breadcrumbs
+			items={[
+				{ name: 'Home', href: '/' },
+				{ name: 'Resources', href: path }
+			]}
+		/>
 		<p class="text-sm font-semibold uppercase tracking-[0.22em] text-orange-300">Resources</p>
 		<h1 class="mt-4 max-w-4xl text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
 			Practical guides for business technology decisions.

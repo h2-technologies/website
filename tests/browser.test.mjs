@@ -20,6 +20,8 @@ const responsiveScenarios = [
 		height: 844,
 		label: 'resource at mobile'
 	},
+	{ path: '/privacy', width: 320, height: 800, label: 'privacy at narrow mobile' },
+	{ path: '/sitemap', width: 390, height: 844, label: 'site map at mobile' },
 	{ path: '/routing', width: 390, height: 844, label: 'routing policy at mobile' },
 	{ path: '/locations/it-services-ohio', width: 768, height: 1024, label: 'location at tablet' },
 	{
@@ -48,6 +50,12 @@ const accessibilityPaths = [
 	'/faq',
 	'/resources/choose-firewall-small-business',
 	'/routing',
+	'/about',
+	'/services',
+	'/sitemap',
+	'/privacy',
+	'/accessibility',
+	'/terms',
 	'/this-page-does-not-exist'
 ];
 
@@ -184,13 +192,13 @@ describe('real-browser production smoke', () => {
 				assert.deepEqual(consoleErrors, [], `${scenario.label} should not log console errors`);
 				if (scenario.path === '/' && scenario.width < 640) {
 					assert.ok(
-						!requestedPaths.includes('/herobackground.jpg'),
+						!requestedPaths.includes('/herobackground.webp'),
 						`${scenario.label} should not download the desktop hero background`
 					);
 				}
 				if (scenario.path === '/' && scenario.width >= 640) {
 					assert.ok(
-						requestedPaths.includes('/herobackground.jpg'),
+						requestedPaths.includes('/herobackground.webp'),
 						`${scenario.label} should preserve the branded hero background`
 					);
 				}
@@ -209,8 +217,9 @@ describe('real-browser production smoke', () => {
 			await assert.doesNotReject(nav.waitFor({ state: 'visible' }));
 			const expectedNavigation = {
 				Services: '/services',
-				'Ohio IT': '/locations/it-services-ohio',
+				'Service Areas': '/locations',
 				Resources: '/resources',
+				Blog: 'https://blog.h2technologiesllc.com',
 				About: '/about',
 				'Talk to an Engineer': '/contact'
 			};
@@ -221,6 +230,14 @@ describe('real-browser production smoke', () => {
 				);
 				assert.equal(await nav.getByRole('link', { name, exact: true }).getAttribute('href'), href);
 			}
+
+			assert.equal(
+				await page
+					.getByRole('contentinfo')
+					.getByRole('link', { name: 'Blog', exact: true })
+					.getAttribute('href'),
+				'https://blog.h2technologiesllc.com'
+			);
 
 			await page.getByRole('link', { name: 'Explore Services', exact: true }).first().click();
 			await page.waitForURL('**/services');
@@ -364,6 +381,110 @@ function webMcpStub() {
 	});
 	Object.defineProperty(window, '__webmcpTools', { value: tools });
 }
+
+describe('analytics choice', () => {
+	const tagRequested = (requestedPaths) => requestedPaths.includes('/gtag/js');
+
+	it('measures by default, with advertising off and no cookies where consent is required', async () => {
+		const { context, page, requestedPaths } = await loadPage('/');
+		try {
+			await page.waitForFunction(() => window.h2Analytics?.status() === 'on');
+			await page.waitForLoadState('load');
+			assert.ok(tagRequested(requestedPaths), 'analytics should load by default');
+			const commands = await page.evaluate(() => window.dataLayer.map((entry) => [...entry]));
+			const defaults = commands.filter(([name, kind]) => name === 'consent' && kind === 'default');
+			assert.ok(defaults.every(([, , value]) => value.ad_storage === 'denied'));
+			const regional = defaults.find(([, , value]) => value.region)[2];
+			assert.equal(regional.analytics_storage, 'denied');
+			for (const code of ['DE', 'FR', 'GB', 'CH']) assert.ok(regional.region.includes(code));
+			assert.ok(
+				commands.findIndex(([name]) => name === 'consent') <
+					commands.findIndex(([name]) => name === 'config'),
+				'consent defaults must be set before anything is measured'
+			);
+		} finally {
+			await context.close();
+		}
+	});
+
+	it('stays off on every later page once a visitor turns it off, and can be turned back on', async () => {
+		const { context, page, requestedPaths, consoleErrors } = await loadPage('/privacy');
+		try {
+			await context.addCookies([
+				{ name: '_ga', value: 'GA1.1.1.1', url: server.baseUrl },
+				{ name: '_ga_418QESNPEX', value: 'GS1.1', url: server.baseUrl }
+			]);
+			await page.getByRole('button', { name: 'Turn analytics off' }).click();
+			await page.getByText('Analytics is off in this browser.').waitFor();
+			assert.equal(await page.evaluate(() => window['ga-disable-G-418QESNPEX']), true);
+			assert.deepEqual(
+				(await context.cookies()).filter(({ name }) => name.startsWith('_ga')),
+				[],
+				'opting out should delete the analytics cookies'
+			);
+
+			requestedPaths.length = 0;
+			await page.goto(`${server.baseUrl}/about`, { waitUntil: 'load' });
+			assert.ok(!tagRequested(requestedPaths), 'an opted-out visitor must not load analytics');
+
+			await page.goto(`${server.baseUrl}/privacy`, { waitUntil: 'load' });
+			await page.getByRole('button', { name: 'Turn analytics on' }).click();
+			await page.getByRole('button', { name: 'Turn analytics off' }).waitFor();
+			assert.ok(tagRequested(requestedPaths), 'opting back in should load analytics');
+			assert.deepEqual(consoleErrors, []);
+		} finally {
+			await context.close();
+		}
+	});
+
+	it('records which contact link was clicked, and nothing once a visitor opts out', async () => {
+		const { context, page } = await loadPage('/contact');
+		try {
+			await page.waitForFunction(() => window.h2Analytics?.status() === 'on');
+			const clickAll = () =>
+				page.evaluate(() => {
+					window.dataLayer.length = 0;
+					// Keeps the page where it is; the recorder listens in the capture phase.
+					document.addEventListener('click', (event) => event.preventDefault());
+					for (const selector of [
+						'a[href^="https://outlook.office.com/book/"]',
+						'a[href^="https://client-portal.app.intuit.com/"]',
+						'a[href^="tel:"]',
+						'a[href^="mailto:"]',
+						'main a[href="/privacy"]'
+					]) {
+						document.querySelector(selector).click();
+					}
+					return window.dataLayer.map((entry) => [...entry]);
+				});
+
+			assert.deepEqual(await clickAll(), [
+				['event', 'booking_click'],
+				['event', 'contact_form_click'],
+				['event', 'phone_click'],
+				['event', 'email_click']
+			]);
+			await page.evaluate(() => window.h2Analytics.optOut());
+			assert.deepEqual(await clickAll(), []);
+		} finally {
+			await context.close();
+		}
+	});
+
+	it('honours Global Privacy Control without being asked', async () => {
+		const { context, page, requestedPaths } = await loadPage('/privacy', undefined, {
+			initScript: () =>
+				Object.defineProperty(navigator, 'globalPrivacyControl', { get: () => true })
+		});
+		try {
+			await page.getByRole('status').filter({ hasText: 'Global Privacy Control' }).waitFor();
+			await page.waitForLoadState('load');
+			assert.ok(!tagRequested(requestedPaths), 'GPC must stop analytics from loading');
+		} finally {
+			await context.close();
+		}
+	});
+});
 
 describe('WebMCP tools', () => {
 	it("offers this site's own actions to a user agent that implements WebMCP", async () => {

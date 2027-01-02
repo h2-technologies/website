@@ -64,6 +64,7 @@
 					'@type': organizationType,
 					'@id': organizationId,
 					name: site.name,
+					alternateName: site.shortName,
 					legalName: nap.legalName,
 					url: site.url,
 					foundingDate: site.foundingDate,
@@ -106,6 +107,7 @@
 					'@type': 'WebSite',
 					'@id': `${site.url}/#website`,
 					name: site.name,
+					alternateName: site.shortName,
 					url: site.url,
 					inLanguage: 'en-US',
 					publisher: { '@id': organizationId }
@@ -133,8 +135,8 @@
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonical} />
 	<meta property="og:image" content={socialImage} />
-	<meta property="og:image:width" content="4288" />
-	<meta property="og:image:height" content="2848" />
+	<meta property="og:image:width" content={String(site.socialImageSize.width)} />
+	<meta property="og:image:height" content={String(site.socialImageSize.height)} />
 	<meta property="og:image:alt" content={site.socialImageAlt} />
 	{#if type === 'article' && publishedTime}
 		<meta property="article:published_time" content={publishedTime} />

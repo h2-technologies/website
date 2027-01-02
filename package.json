@@ -41,17 +41,27 @@
 		"tailwindcss": "^4.3.3",
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.66.0",
-		"vite": "^6.4.3"
+		"vite": "^6.4.6"
 	},
 	"pnpm": {
 		"onlyBuiltDependencies": [
 			"@tailwindcss/oxide",
 			"esbuild"
 		],
+		"auditConfig": {
+			"ignoreGhsas": [
+				"GHSA-3r8g-jcqq-3p5j"
+			]
+		},
 		"overrides": {
 			"cookie@<0.7.0": "0.7.2",
-			"js-yaml@<4.3.2": "4.3.2",
-			"nanoid@<3.3.18": "3.3.18"
+			"js-yaml@<4.3.3": "4.3.3",
+			"nanoid@<3.3.18": "3.3.18",
+			"brace-expansion@<1.1.20": "1.1.20",
+			"brace-expansion@>=5.0.0 <5.0.11": "5.0.11",
+			"devalue@<5.9.3": "5.9.3",
+			"source-map-js@<1.2.2": "1.2.2",
+			"cross-spawn@>=7.0.0 <7.1.1": "7.1.1"
 		}
 	},
 	"volta": {

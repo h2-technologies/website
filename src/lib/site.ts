@@ -16,8 +16,11 @@ export const site = {
 	description:
 		'Ohio technology consulting for secure software, business websites, enterprise networks, cybersecurity, Google Workspace, Fortinet, IPv6, and BGP.',
 	logo: '/squareLogo.png',
-	socialImage: '/herobackground.jpg',
-	socialImageAlt: 'H2 Technologies secure network infrastructure background',
+	/** 1200x630, the size link previews are drawn at. `socialImageSize` must match the file. */
+	socialImage: '/social-card.jpg',
+	socialImageSize: { width: 1200, height: 630 },
+	socialImageAlt:
+		'H2 Technologies LLC: secure software, networks, and IT for growing businesses, based in Ashland, Ohio',
 	contactHref:
 		'https://client-portal.app.intuit.com/contact-form?accountId=249325971&formId=287439',
 	/**
@@ -36,7 +39,11 @@ export const site = {
 	 * Derived rather than typed out twice so the two cannot drift to different mailboxes.
 	 */
 	bookingEmbedSrc: `${bookingHref}?ismsaljsauthenabled`,
+	/** The blog runs on its own subdomain, so it is linked by full URL and is not a route here. */
+	blogUrl: 'https://blog.h2technologiesllc.com',
 	securityEmail: 'noc@h2technologiesllc.com',
+	/** Published for privacy and accessibility requests, so it must be a monitored mailbox. */
+	privacyEmail: 'noc@h2technologiesllc.com',
 	/** Sales mailbox used by the promotional banner's primary call to action. */
 	salesEmail: 'sales@h2technologiesllc.com',
 	/**
@@ -57,7 +64,13 @@ export const site = {
  * alone for changes that do not alter what a visitor reads. Resource articles carry their own
  * `updatedAt` and do not use this value.
  */
-export const contentRevisedAt = '2026-09-10';
+export const contentRevisedAt = '2027-01-02';
+
+/**
+ * Effective date shown on /privacy, /accessibility, and /terms, and their `<lastmod>`. Change it
+ * only when the text of one of those pages changes.
+ */
+export const legalEffectiveAt = '2027-01-02';
 
 /**
  * Name, address, and phone details published on the site and in structured data.
@@ -179,6 +192,9 @@ export const footerServices = [
 ];
 
 export const footerLocations = [
+	{ title: 'IT Services in Ashland', slug: 'it-services-ashland-ohio' },
+	{ title: 'IT Services in Mansfield', slug: 'it-services-mansfield-ohio' },
+	{ title: 'IT Services in Wooster', slug: 'it-services-wooster-ohio' },
 	{ title: 'IT Services in Ohio', slug: 'it-services-ohio' },
 	{ title: 'Network Consulting in Ohio', slug: 'network-consulting-ohio' },
 	{ title: 'Cybersecurity Consulting in Ohio', slug: 'cybersecurity-consulting-ohio' },

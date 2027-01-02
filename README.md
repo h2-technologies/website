@@ -54,6 +54,8 @@ pnpm audit --audit-level high
 
 The test suite exercises the built adapter-node application, including primary routes, internal links and CTAs, responsive browser smoke checks, accessibility checks, metadata, `robots.txt`, `sitemap.xml`, `security.txt`, and the agent discovery documents. Run `pnpm run build` before invoking `pnpm test` by itself.
 
+`pnpm.auditConfig` in `package.json` ignores one advisory, `GHSA-3r8g-jcqq-3p5j`, which affects only SvelteKit remote functions. This site has none, and `tests/audit-exception.test.mjs` fails if one is added. Remove the exception and that test when upgrading to `@sveltejs/kit` 3.1.1 or later.
+
 `pnpm run format` rewrites supported files with Prettier; it is not a read-only check. `pnpm run lint` performs the read-only formatting and ESLint checks used for release validation.
 
 ## Application architecture
@@ -83,6 +85,15 @@ The canonical hostname has no `www` prefix, and public page URLs do not use trai
 - `/.well-known/security.txt` is the RFC 9116 contact document. Renew its `Expires` value before it lapses and confirm that the listed mailbox is monitored.
 - `/llms.txt` describes the site and its pages for assistants that fetch it, generated from the same route data as the sitemap.
 - Page metadata and schema are generated through the shared SEO component and route data.
+
+### Privacy, analytics, and policy pages
+
+- `/privacy`, `/accessibility`, and `/terms` share `src/lib/components/LegalPage.svelte`. Change `legalEffectiveAt` in `src/lib/site.ts` whenever their text changes.
+- `static/analytics.js` loads Google Analytics unless the visitor turned it off on `/privacy` or their browser sends Global Privacy Control. Advertising features are off everywhere, and analytics cookies are off in the EEA, the UK, and Switzerland.
+- `static/analytics.js` also sends `booking_click`, `contact_form_click`, `phone_click`, and `email_click`. Mark them as key events in Google Analytics. Bookings completed inside the embedded calendar are not visible to this site.
+- `/privacy` describes exactly that behaviour and names each third-party service. Adding a tracker, an embed, or a form means updating that page in the same commit.
+- When `static/analytics.js` changes, raise the `?v=` number on its script tag in `src/routes/+layout.svelte`, because browsers may reuse a cached copy.
+- `/sitemap` is the page for people; `/sitemap.xml` is the one for crawlers.
 
 ### Link headers for agent discovery
 

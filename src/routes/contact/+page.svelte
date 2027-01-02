@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import ContactDetails from '$lib/components/ContactDetails.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import { absoluteUrl, nap, site } from '$lib/site';
@@ -54,7 +55,7 @@
 </script>
 
 <Seo
-	title="Contact H2 Technologies LLC | Book a Meeting or Talk to an Engineer"
+	title="Contact H2 Technologies | Book a Meeting with an Engineer"
 	description="Book a meeting with H2 Technologies in Ashland, Ohio, or request an assessment covering software, cybersecurity, networking, Google Workspace, or Fortinet."
 	{path}
 	schema={[contactPageSchema, contactPointSchema, bookingActionSchema, breadcrumbSchema]}
@@ -63,6 +64,12 @@
 <section class="bg-slate-950 px-6 py-20 text-white sm:px-8 lg:px-12">
 	<div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr]">
 		<div>
+			<Breadcrumbs
+				items={[
+					{ name: 'Home', href: '/' },
+					{ name: 'Contact', href: path }
+				]}
+			/>
 			<p class="text-sm font-semibold uppercase tracking-[0.22em] text-orange-300">Contact</p>
 			<h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
 				Talk to an engineer.
@@ -139,7 +146,12 @@
 					Calendar not loading? <a
 						class="font-semibold text-orange-700 hover:text-orange-800"
 						href={site.bookingHref}>Open the booking page directly</a
-					> — some browsers and workplace networks block embedded scheduling frames.
+					>
+					— some browsers and workplace networks block embedded scheduling frames. Microsoft runs the
+					calendar; our
+					<a class="font-semibold text-orange-700 hover:text-orange-800" href="/privacy"
+						>privacy policy</a
+					> explains how booking details are handled.
 				</p>
 			</section>
 
@@ -160,7 +172,10 @@
 					Use H2 Technologies' Intuit-hosted contact form to describe the business goal, current
 					environment, timeline, and budget range, and we will follow up with the most practical
 					next step. Your information is entered in the hosted workflow rather than placed in this
-					website's URL.
+					website's URL, and our
+					<a class="font-semibold text-orange-300 hover:text-orange-200" href="/privacy"
+						>privacy policy</a
+					> explains how we use it.
 				</p>
 				<a
 					href={site.contactHref}

@@ -1,8 +1,8 @@
 import { locations } from '$lib/locations';
-import { staticPagePaths } from '$lib/pages';
+import { legalPagePaths, staticPagePaths } from '$lib/pages';
 import { posts } from '$lib/posts';
 import { services } from '$lib/services';
-import { absoluteUrl, contentRevisedAt } from '$lib/site';
+import { absoluteUrl, contentRevisedAt, legalEffectiveAt } from '$lib/site';
 
 export const prerender = false;
 
@@ -10,7 +10,10 @@ export const prerender = false;
 // cannot list a URL that 404s. Paths are the slashless canonical form that `rel="canonical"`
 // and the `server.js` redirect both point at.
 const sitemapEntries: { path: string; lastmod: string }[] = [
-	...staticPagePaths.map((path) => ({ path, lastmod: contentRevisedAt })),
+	...staticPagePaths.map((path) => ({
+		path,
+		lastmod: legalPagePaths.includes(path) ? legalEffectiveAt : contentRevisedAt
+	})),
 	...services.map((service) => ({
 		path: `/services/${service.slug}`,
 		lastmod: contentRevisedAt

@@ -447,7 +447,7 @@ export const locations: LocationPage[] = [
 		slug: 'it-services-ashland-ohio',
 		kind: 'place',
 		title: 'IT Services in Ashland, Ohio',
-		seoTitle: 'IT Services in Ashland, Ohio | H2 Technologies LLC',
+		seoTitle: 'IT Support & Services in Ashland, Ohio | H2 Technologies',
 		meta: 'IT support, network, and cybersecurity services for Ashland, Ohio businesses from a technology firm based in Ashland County.',
 		h1: 'IT Services in Ashland, Ohio',
 		eyebrow: 'Ashland County',
@@ -507,7 +507,7 @@ export const locations: LocationPage[] = [
 		slug: 'it-services-mansfield-ohio',
 		kind: 'place',
 		title: 'IT Services in Mansfield and Richland County',
-		seoTitle: 'IT Services in Mansfield, Ohio | H2 Technologies LLC',
+		seoTitle: 'IT Support & Services in Mansfield, Ohio | H2 Technologies',
 		meta: 'IT support, network design, and cybersecurity consulting for Mansfield and Richland County businesses, delivered from nearby Ashland.',
 		h1: 'IT Services in Mansfield and Richland County, Ohio',
 		eyebrow: 'Richland County',
@@ -567,12 +567,12 @@ export const locations: LocationPage[] = [
 		slug: 'it-services-wooster-ohio',
 		kind: 'place',
 		title: 'IT Services in Wooster and Wayne County',
-		seoTitle: 'IT Services in Wooster, Ohio | H2 Technologies LLC',
-		meta: 'IT support, network, and security consulting for Wooster and Wayne County, Ohio businesses from an Ashland-based technology firm.',
-		h1: 'IT Services in Wooster and Wayne County, Ohio',
+		seoTitle: 'Managed IT Services in Wooster, Ohio | H2 Technologies',
+		meta: 'Managed IT services, IT support, networks, and security for Wooster and Wayne County, Ohio businesses, from a firm based in nearby Ashland.',
+		h1: 'Managed IT Services and Support in Wooster and Wayne County, Ohio',
 		eyebrow: 'Wayne County',
 		intro:
-			'Wooster is roughly twenty miles from Ashland along the US-250 corridor, which puts Wayne County comfortably inside the range where onsite work is practical rather than a special arrangement.',
+			'H2 Technologies provides managed IT services, one-time projects, and network and security work for Wooster businesses. Wooster is roughly twenty miles from Ashland along the US-250 corridor, which puts Wayne County comfortably inside the range where onsite work is practical rather than a special arrangement.',
 		area: {
 			name: 'Wooster, Ohio',
 			schemaType: 'City',
@@ -580,6 +580,18 @@ export const locations: LocationPage[] = [
 			nearby: ['Orrville', 'Rittman', 'Doylestown', 'Smithville', 'Apple Creek', 'Dalton']
 		},
 		sections: [
+			{
+				heading: 'What managed IT services cover in Wooster',
+				paragraphs: [
+					'Managed IT means ongoing responsibility for an agreed scope, rather than a call placed after something breaks. For a Wayne County business, that scope can include user and account support, network and firewall care, cloud services, security, and coordinating the vendors already attached to the building. Most of it is delivered remotely, with onsite visits scheduled from Ashland when hardware, cabling, or a cutover needs someone in the room.',
+					'It starts with a review of the current environment, which produces a list of support priorities and a plan. An ongoing agreement is one option, not a condition: a one-time assessment or a single defined project is a normal place to begin, and H2 Technologies can also work alongside an IT provider or internal staff already in place.'
+				],
+				bullets: [
+					'Help for users, accounts, and day-to-day technology problems.',
+					'Network, firewall, and cloud care from the same firm that handles planned projects.',
+					'Written documentation and priorities, reviewed regularly.'
+				]
+			},
 			{
 				heading: 'The Wayne County business mix',
 				paragraphs: [
@@ -609,6 +621,10 @@ export const locations: LocationPage[] = [
 		],
 		serviceSlugs: ['managed-it-support', 'network-monitoring', 'cybersecurity-consulting'],
 		faqs: [
+			faq(
+				'Do you offer managed IT services in Wooster?',
+				'Yes. H2 Technologies provides ongoing IT support to businesses in Wooster and Wayne County, covering users, accounts, networks, cloud services, security, and vendors within an agreed scope. One-time assessments and projects are also available without an ongoing contract.'
+			),
 			faq(
 				'Do you travel to Wooster for onsite work?',
 				'Yes. Wooster is roughly twenty miles from H2 Technologies’ base in Ashland, so Wayne County onsite work is routine rather than exceptional.'
