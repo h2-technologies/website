@@ -437,6 +437,40 @@ describe('analytics choice', () => {
 		}
 	});
 
+	it('records which contact link was clicked, and nothing once a visitor opts out', async () => {
+		const { context, page } = await loadPage('/contact');
+		try {
+			await page.waitForFunction(() => window.h2Analytics?.status() === 'on');
+			const clickAll = () =>
+				page.evaluate(() => {
+					window.dataLayer.length = 0;
+					// Keeps the page where it is; the recorder listens in the capture phase.
+					document.addEventListener('click', (event) => event.preventDefault());
+					for (const selector of [
+						'a[href^="https://outlook.office.com/book/"]',
+						'a[href^="https://client-portal.app.intuit.com/"]',
+						'a[href^="tel:"]',
+						'a[href^="mailto:"]',
+						'main a[href="/privacy"]'
+					]) {
+						document.querySelector(selector).click();
+					}
+					return window.dataLayer.map((entry) => [...entry]);
+				});
+
+			assert.deepEqual(await clickAll(), [
+				['event', 'booking_click'],
+				['event', 'contact_form_click'],
+				['event', 'phone_click'],
+				['event', 'email_click']
+			]);
+			await page.evaluate(() => window.h2Analytics.optOut());
+			assert.deepEqual(await clickAll(), []);
+		} finally {
+			await context.close();
+		}
+	});
+
 	it('honours Global Privacy Control without being asked', async () => {
 		const { context, page, requestedPaths } = await loadPage('/privacy', undefined, {
 			initScript: () =>

@@ -32,7 +32,8 @@
 		</li>
 		<li>
 			<strong>Usage information.</strong> Google Analytics records pages viewed, how you arrived, approximate
-			location, and browser and device type, using an identifier stored in a cookie.
+			location, and browser and device type, using an identifier stored in a cookie. It also records when
+			someone clicks a booking, contact form, phone, or email link, but not what they then send us.
 		</li>
 		<li>
 			<strong>Technical information.</strong> Your IP address, browser details, and the address of the

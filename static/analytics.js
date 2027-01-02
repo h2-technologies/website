@@ -84,6 +84,26 @@
 		deleteAnalyticsCookies();
 	}
 
+	// The four ways a visitor can get in touch. Only which one was used is sent, never the
+	// address or number. Cloudflare may rewrite `mailto:` links to the last pattern.
+	const leadEvents = [
+		['booking_click', /^https:\/\/outlook\.office\.com\/book\//],
+		['contact_form_click', /^https:\/\/client-portal\.app\.intuit\.com\/contact-form/],
+		['phone_click', /^tel:/],
+		['email_click', /^mailto:|\/cdn-cgi\/l\/email-protection/]
+	];
+
+	function recordLead(event) {
+		// `auxclick` also fires for the right button, which opens a menu rather than the link.
+		if (event.button > 1 || !loaded || status() !== 'on') return;
+		const href = event.target.closest?.('a[href]')?.href;
+		const name = href && leadEvents.find(([, pattern]) => pattern.test(href))?.[0];
+		if (name) window.gtag('event', name);
+	}
+	// Capturing, so a handler that stops the click from bubbling cannot hide it.
+	document.addEventListener('click', recordLead, true);
+	document.addEventListener('auxclick', recordLead, true);
+
 	// Used by `src/lib/components/AnalyticsChoice.svelte`. Each setter reports whether the
 	// choice was saved for the next visit.
 	window.h2Analytics = {

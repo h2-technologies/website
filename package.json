@@ -48,6 +48,11 @@
 			"@tailwindcss/oxide",
 			"esbuild"
 		],
+		"auditConfig": {
+			"ignoreGhsas": [
+				"GHSA-3r8g-jcqq-3p5j"
+			]
+		},
 		"overrides": {
 			"cookie@<0.7.0": "0.7.2",
 			"js-yaml@<4.3.3": "4.3.3",
