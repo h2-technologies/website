@@ -58,6 +58,9 @@
 				<a class="inline-flex min-h-11 items-center px-2 hover:text-orange-700" href="/resources"
 					>Resources</a
 				>
+				<a class="inline-flex min-h-11 items-center px-2 hover:text-orange-700" href={site.blogUrl}
+					>Blog</a
+				>
 				<a class="inline-flex min-h-11 items-center px-2 hover:text-orange-700" href="/about"
 					>About</a
 				>
@@ -146,6 +149,9 @@
 					>
 					<a class="inline-flex min-h-8 items-center py-1.5 hover:text-white" href="/resources"
 						>Technical Guides</a
+					>
+					<a class="inline-flex min-h-8 items-center py-1.5 hover:text-white" href={site.blogUrl}
+						>Blog</a
 					>
 					<a class="inline-flex min-h-8 items-center py-1.5 hover:text-white" href="/routing"
 						>AS17290 BGP Routing Policy</a
