@@ -12,6 +12,9 @@ import { services } from '$lib/services';
  * removed disappears from both together.
  */
 
+/** Policy pages, dated by `legalEffectiveAt` rather than by the site-wide revision date. */
+export const legalPagePaths = ['/privacy', '/accessibility', '/terms'];
+
 /** Pages with a route of their own rather than one generated from a collection. */
 export const staticPagePaths = [
 	'/',
@@ -21,7 +24,9 @@ export const staticPagePaths = [
 	'/resources',
 	'/faq',
 	'/contact',
-	'/routing'
+	'/routing',
+	'/sitemap',
+	...legalPagePaths
 ];
 
 export const serviceSlugs = services.map((service) => service.slug);

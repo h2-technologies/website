@@ -39,6 +39,12 @@
 			>
 				Contact H2 Technologies
 			</a>
+			<a
+				href="/sitemap"
+				class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/20 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+			>
+				Browse All Pages
+			</a>
 		</div>
 	</div>
 </section>

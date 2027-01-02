@@ -15,7 +15,11 @@ export const staticPaths = [
 	'/resources',
 	'/faq',
 	'/contact',
-	'/routing'
+	'/routing',
+	'/sitemap',
+	'/privacy',
+	'/accessibility',
+	'/terms'
 ];
 
 export const servicePaths = [
@@ -76,9 +80,9 @@ export const publicAssetPaths = [
 	'/favicon.png',
 	'/squareLogo.png',
 	'/wideLogo.png',
-	'/herobackground.jpg',
+	'/social-card.jpg',
 	'/herobackground.webp',
-	'/clients/bandit-machine.png',
+	'/clients/bandit-machine.webp',
 	'/analytics.js',
 	'/site.webmanifest',
 	'/bgp-routing-policy.pdf'

@@ -1,4 +1,5 @@
 <script>
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import CTA from '$lib/components/CTA.svelte';
 	import Partnerships from '$lib/components/Partnerships.svelte';
 	import Seo from '$lib/components/Seo.svelte';
@@ -24,7 +25,7 @@
 		]
 	};
 
-	const clients = [{ name: 'Bandit Machine', logo: '/clients/bandit-machine.png' }];
+	const clients = [{ name: 'Bandit Machine', logo: '/clients/bandit-machine.webp' }];
 
 	const values = [
 		{
@@ -87,6 +88,13 @@
 			class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(14,165,233,0.14),transparent_34%),radial-gradient(circle_at_top_right,rgba(251,146,60,0.22),transparent_28%)]"
 		></div>
 		<div class="relative mx-auto max-w-6xl px-6 py-20 sm:px-8 lg:px-10">
+			<Breadcrumbs
+				tone="light"
+				items={[
+					{ name: 'Home', href: '/' },
+					{ name: 'About', href: path }
+				]}
+			/>
 			<div class="mx-auto max-w-3xl text-center">
 				<p
 					class="mb-4 inline-flex rounded-full border border-orange-200 bg-orange-50 px-4 py-1 text-sm font-medium tracking-wide text-orange-700 shadow-sm"
@@ -258,8 +266,8 @@
 								src={client.logo}
 								alt={`${client.name} logo, an H2 Technologies client`}
 								class="h-12 w-auto"
-								width="2038"
-								height="500"
+								width="391"
+								height="96"
 								loading="lazy"
 								decoding="async"
 							/>

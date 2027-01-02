@@ -84,6 +84,14 @@ The canonical hostname has no `www` prefix, and public page URLs do not use trai
 - `/llms.txt` describes the site and its pages for assistants that fetch it, generated from the same route data as the sitemap.
 - Page metadata and schema are generated through the shared SEO component and route data.
 
+### Privacy, analytics, and policy pages
+
+- `/privacy`, `/accessibility`, and `/terms` share `src/lib/components/LegalPage.svelte`. Change `legalEffectiveAt` in `src/lib/site.ts` whenever their text changes.
+- `static/analytics.js` loads Google Analytics unless the visitor turned it off on `/privacy` or their browser sends Global Privacy Control. Advertising features are off everywhere, and analytics cookies are off in the EEA, the UK, and Switzerland.
+- `/privacy` describes exactly that behaviour and names each third-party service. Adding a tracker, an embed, or a form means updating that page in the same commit.
+- When `static/analytics.js` changes, raise the `?v=` number on its script tag in `src/routes/+layout.svelte`, because browsers may reuse a cached copy.
+- `/sitemap` is the page for people; `/sitemap.xml` is the one for crawlers.
+
 ### Link headers for agent discovery
 
 Every page answers with `Link` response headers (RFC 8288) naming the site's machine-readable resources, so a client that reads only the response head — a `HEAD` request, a crawler deciding whether to spend the fetch, or an agent that negotiated markdown and so received no `<head>` at all — still finds them.

@@ -55,6 +55,16 @@ declare global {
 		readonly modelContext?: ModelContext;
 	}
 
+	/** Set by `static/analytics.js`; absent when a content blocker stops that file. */
+	interface Window {
+		h2Analytics?: {
+			status: () => 'on' | 'off' | 'gpc';
+			/** Both return whether the choice could be saved for the next visit. */
+			optOut: () => boolean;
+			optIn: () => boolean;
+		};
+	}
+
 	/** Earlier drafts hang the same object off `document` rather than `navigator`. */
 	interface Document {
 		readonly modelContext?: ModelContext;

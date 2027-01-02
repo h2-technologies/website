@@ -140,7 +140,14 @@ const pageSummaries: Record<string, [string, string]> = {
 	'/routing': [
 		'AS17290 routing policy',
 		'RPKI, IRR, and LOA validation rules, filtering behaviour, and peering and transit requirements.'
-	]
+	],
+	'/sitemap': ['Site map', 'Every page on the site, grouped and linked, for people.'],
+	'/privacy': ['Privacy policy', 'What is collected, who handles it, and how to opt out.'],
+	'/accessibility': [
+		'Accessibility statement',
+		'WCAG goal, known limitations, and how to get help.'
+	],
+	'/terms': ['Terms of use', 'The terms that apply to using the website.']
 };
 
 const paths = {

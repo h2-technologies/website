@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Breadcrumbs from '$lib/components/Breadcrumbs.svelte';
 	import CTA from '$lib/components/CTA.svelte';
 	import Seo from '$lib/components/Seo.svelte';
 	import ServiceCard from '$lib/components/ServiceCard.svelte';
@@ -76,6 +77,12 @@
 <section class="bg-slate-950 px-6 py-20 text-white sm:px-8 lg:px-12">
 	<div class="mx-auto max-w-7xl">
 		<div class="max-w-4xl">
+			<Breadcrumbs
+				items={[
+					{ name: 'Home', href: '/' },
+					{ name: 'Services', href: path }
+				]}
+			/>
 			<p class="text-sm font-semibold uppercase tracking-[0.22em] text-orange-300">Services</p>
 			<h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl lg:text-6xl">
 				Technology services for secure systems, reliable networks, and practical business

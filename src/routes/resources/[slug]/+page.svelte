@@ -34,8 +34,7 @@
 		image: {
 			'@type': 'ImageObject',
 			url: absoluteUrl(site.socialImage),
-			width: 4288,
-			height: 2848
+			...site.socialImageSize
 		},
 		datePublished: post.publishedAt,
 		dateModified: post.updatedAt,

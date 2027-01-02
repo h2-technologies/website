@@ -75,6 +75,9 @@ ${link('/about', 'About', `${founder.name} and how ${site.shortName} scopes tech
 ${link('/faq', 'Frequently asked questions', 'Pricing model, contracts, remote versus onsite work, and routing engagements.')}
 ${link('/routing', `${network.asn} routing policy`, 'RPKI, IRR, and LOA validation rules, and peering and transit onboarding requirements.')}
 ${link('/contact', 'Contact', 'Request a technology assessment.')}
+${link('/privacy', 'Privacy policy', 'What is collected, who handles it, and how to turn analytics off.')}
+${link('/accessibility', 'Accessibility statement', 'WCAG goal, known limitations, and how to get help.')}
+${link('/terms', 'Terms of use', 'The terms that apply to using the website.')}
 
 ## Machine-readable
 
